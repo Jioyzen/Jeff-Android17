@@ -1,0 +1,14 @@
+*
+!/.gitignore
+!/README.md
+!/AGENTS.md
+!/docs/
+!/docs/*.md
+!/docs/logical.json
+!/tools/
+!/tools/*.py
+!/tools/boot.json
+!/tools/manifest.json
+!/tests/
+!/tests/*.py
+!/SHA256SUMS
