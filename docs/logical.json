@@ -1,0 +1,37 @@
+{
+  "product": [
+    1048576,
+    182243328,
+    "ec04d20699ba17208add76b1f3a5635866134b66b9324d870ee8a319211b74e0"
+  ],
+  "system": [
+    183500800,
+    518328320,
+    "fa9d032d66886cda6fa58c455a51e48d64f5505a0759eb5c9428db65fb21ce92"
+  ],
+  "system_ext": [
+    702545920,
+    87896064,
+    "5f2396850468c2a1d8bcc2fd3bf630a1d2e7723560ae485d116a4b1c45e2182e"
+  ],
+  "odm": [
+    790626304,
+    2060288,
+    "dae26a9723cbf3c35b9661c4c5ce3b39b899b011cb4df6703483f3ccaf1dff60"
+  ],
+  "system_dlkm": [
+    792723456,
+    299008,
+    "251acf2ddff292ada6f7cefee039e065cc25aa07da5135fe6502b22932f58009"
+  ],
+  "vendor": [
+    793772032,
+    101347328,
+    "4708b079aaccc4dd5be743c951403a862ad70d40bb7d2c5367dcfbaf05b3d445"
+  ],
+  "vendor_dlkm": [
+    895483904,
+    19832832,
+    "795e19699249b7bd82503ff89e9b8771c3dbd9f3f644a7da694ffdabc1517d9b"
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "version": "R72",
+  "android_build": "24.0-20261229-UNOFFICIAL-SN6BEBGJ-R71",
+  "inputs": {
+    "schemeC": {
+      "layout": {
+        "bootloader": [
+          0,
+          4,
+          0
+        ],
+        "reserved": [
+          36,
+          64,
+          0
+        ],
+        "cache": [
+          108,
+          16,
+          2
+        ],
+        "env": [
+          132,
+          8,
+          0
+        ],
+        "logo": [
+          148,
+          8,
+          1
+        ],
+        "recovery": [
+          164,
+          24,
+          1
+        ],
+        "misc": [
+          196,
+          8,
+          1
+        ],
+        "dtbo": [
+          212,
+          8,
+          1
+        ],
+        "cri_data": [
+          228,
+          8,
+          2
+        ],
+        "param": [
+          244,
+          16,
+          2
+        ],
+        "boot": [
+          268,
+          16,
+          1
+        ],
+        "rsv": [
+          292,
+          8,
+          1
+        ],
+        "metadata": [
+          308,
+          16,
+          1
+        ],
+        "vbmeta": [
+          332,
+          2,
+          1
+        ],
+        "tee": [
+          342,
+          32,
+          1
+        ],
+        "vendor": [
+          382,
+          144,
+          1
+        ],
+        "odm": [
+          534,
+          32,
+          1
+        ],
+        "system": [
+          574,
+          704,
+          1
+        ],
+        "product": [
+          1286,
+          32,
+          1
+        ],
+        "nes_data": [
+          1326,
+          32,
+          2
+        ],
+        "data": [
+          1366,
+          6090,
+          4
+        ]
+      },
+      "boot": "9e6abacc537183c33ff94576fc6d9a830e360c755fb904bfa094693a91df3743",
+      "vbmeta": "bd4cf3d075d69790baf619b9b0806c3f42c01f01a075fae641554192fc9c09ac",
+      "mpt": "ea1054cae619366484cf4ee82b07f2f498b2909db610cdcc5750aa35524de984"
+    }
+  },
+  "target": {
+    "bootloader": [
+      0,
+      4,
+      0
+    ],
+    "reserved": [
+      36,
+      64,
+      0
+    ],
+    "cache": [
+      108,
+      16,
+      2
+    ],
+    "env": [
+      132,
+      8,
+      0
+    ],
+    "logo": [
+      148,
+      8,
+      1
+    ],
+    "recovery": [
+      164,
+      24,
+      1
+    ],
+    "misc": [
+      196,
+      8,
+      1
+    ],
+    "dtbo": [
+      212,
+      8,
+      1
+    ],
+    "cri_data": [
+      228,
+      8,
+      2
+    ],
+    "param": [
+      244,
+      16,
+      2
+    ],
+    "boot": [
+      268,
+      16,
+      1
+    ],
+    "rsv": [
+      292,
+      8,
+      1
+    ],
+    "metadata": [
+      308,
+      16,
+      1
+    ],
+    "vbmeta": [
+      332,
+      2,
+      1
+    ],
+    "tee": [
+      342,
+      32,
+      1
+    ],
+    "super": [
+      382,
+      922,
+      1
+    ],
+    "data": [
+      1312,
+      6144,
+      4
+    ]
+  },
+  "ce": {
+    "kernel.img": "5571c6fda83daa176ce2145afe4290d498584c20ff8379cac517a4fef6c2290c",
+    "dtb.img": "b9c30a9c7e05edf96bbcf9722f90d989b10c9ae982752bca979dc15bb49807f1",
+    "cfgload": "3e6d5d5bfbb6b522f7ef9cf220f47f38cf35f5c6818e09dc4e4177b9540ce49c",
+    "cfgload_env": "c9fda8de65da000f501512bedcd3787e6dd419a6c595429f7b5eed81badbc509",
+    "aml_autoscript": "c000704343536b7711a11acf827d5e505d36b80d6aa613a522f936fb9964a280",
+    "SYSTEM": "6ef715bbdca2058a10041280243aafd916b36531813e975508336c8a96e237e7"
+  },
+  "boot_hw": "18241928dd16f308878d4f230969e5388c5ff1853682348987b626fc8f35e864",
+  "prefix": [
+    "b08b597fb65bd08fbf8b77ba70e6e5c80d6529c0a16da7ac408b749291c5cb4a",
+    "152155b3f2e2e6daa1eebaeb307ad6d0275ea5e715306568dd3bf2228dc654d7"
+  ],
+  "bl": "eff881cb1ef68634e375a92f6599d9877c8c86370d00e4342935ca729acfe2da",
+  "dtbo": "2bf6739c101135b87ed3c3de95fe25d3fb8b513e985be55ef73b186272d402e1",
+  "files": {
+    "recovery": [
+      25165824,
+      "69735aa62bf14403fdef753f34c447be472c5ca7463cf150b3656ec4f8ef19fd"
+    ],
+    "logo": [
+      8388608,
+      "3f0d85b0f3ea355dd29046c28414af2d9c033ca5dabe5c005d4f262f98bfb2d5"
+    ],
+    "slot": [
+      262144,
+      "70119df343aee5c2047186c29af026ecd531d08d867e8f2f74317e493c29bf88"
+    ],
+    "mpt": [
+      4096,
+      "2f1a12f95d451f373b551a757314225921fcdc321bca4e6358978980aef3c6e9"
+    ],
+    "boot": [
+      16777216,
+      "065d6e16820d5cea0248b6702dc4e133e6ca3dad278e1c9dab55f6dc14557c41"
+    ],
+    "super.raw": [
+      966787072,
+      "208b3f2ed7b15ef7bc47219a9d244722b20822234248e4552d3c2fbddd8186ff"
+    ],
+    "ir865": [
+      512,
+      "eed84d748eac948512103a08a957dc0281a938077335504f48751fd0c70324ec"
+    ],
+    "ir964": [
+      512,
+      "5c4327513baa7f74721473295509622925b685ed1558118cb880f17d1953faa5"
+    ]
+  }
+}

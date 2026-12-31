@@ -1,0 +1,37 @@
+{
+  "usb": {
+    "bootcmd": "if test ${bootfromnand} = 1; then setenv bootfromnand 0; saveenv; else run bootfromusb; run bootfromsd; run bootfromemmc; fi; ddr_auto_fast_boot_check 6 0 0 50;run storeboot",
+    "bootfromemmc": "run cfgloademmc",
+    "bootfromnand": "0",
+    "bootfromsd": "if mmcinfo; then run cfgloadsd; fi",
+    "bootfromusb": "usb start; if usb storage; then run cfgloadusb; fi",
+    "ce_on_emmc": "no",
+    "cfgload_env": "if fatload ${device} 0:1 ${loadaddr} cfgload_env; then env import -t ${loadaddr} ${filesize}; run ceboot; fi",
+    "cfgloademmc": "for p in 1 2 3 4 5 6 7 8 9 A B C D E F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F; do if fatload mmc 1:${p} ${loadaddr} cfgload; then setenv device mmc; setenv devnr 1; setenv partnr ${p}; setenv ce_on_emmc \"yes\"; source ${loadaddr}; autoscr ${loadaddr}; fi; done;",
+    "cfgloadsd": "if fatload mmc 0:1 ${loadaddr} cfgload; then setenv device mmc; setenv devnr 0; setenv partnr 1; source ${loadaddr}; autoscr ${loadaddr}; run cfgload_env; fi",
+    "cfgloadusb": "if fatload usb 0:1 ${loadaddr} cfgload; then setenv device usb; setenv devnr 0; setenv partnr 1; source ${loadaddr}; autoscr ${loadaddr}; run cfgload_env; fi"
+  },
+  "android": {
+    "storeboot_orig": "boot_cooling;get_system_as_root_mode;echo system_mode: ${system_mode};if test ${system_mode} = 1; then setenv fs_type ro rootwait skip_initramfs;run storeargs;fi;get_valid_slot;get_avb_mode;echo active_slot: ${active_slot};if test ${active_slot} != normal; then setenv bootargs ${bootargs} androidboot.slot_suffix=${active_slot};fi;if test ${avb2} = 0; then if test ${active_slot} = _a; then setenv bootargs ${bootargs} root=/dev/mmcblk0p23;else if test ${active_slot} = _b; then setenv bootargs ${bootargs} root=/dev/mmcblk0p24;fi;fi;fi;if imgread kernel ${boot_part} ${loadaddr}; then bootm ${loadaddr}; fi;run update;",
+    "jargs": "androidboot.dynamic_partitions=true androidboot.boot_devices=ffe07000.emmc androidboot.dtbo_idx=0 hdr_policy=1 logo_addr=7f800000 otg_device=1",
+    "jirkeys": "fdt set /custom_maps/map_1 keymap <0xb0072 0x15006a 0x19009e 0x480073 0x51006c 0x540069 0x55001c 0x590067>; fdt set /custom_maps/map_1 size <0x8>; fdt set /custom_maps/map_1 customcode <0xfe01>; fdt set /custom_maps/map_2 keymap <0x800073 0x810072 0x95009e 0x990069 0xc1006a 0xca0067 0xce001c 0xd2006c>; fdt set /custom_maps/map_2 size <0x8>; fdt set /custom_maps/map_2 customcode <0xdd22>; fdt print /custom_maps/map_1 customcode; fdt print /custom_maps/map_2 customcode",
+    "jload": "mmc dev 1 0; mmc read 0x1080000 86000 8000; mmc read 0x1000000 8d868 8a; mmc read 0x1040000 6a000 1; fdt addr 0x1000000; fdt resize 0x1000; fdt apply 0x1040040; run jstart; run storeboot_orig",
+    "jstart": "setenv bootargs \"${bootargs} ${jargs}\"; mw.l 0xff6421c0 0 1; bootm 0x1080000",
+    "jroute": "if mmc dev 1 0; then if mmc read 3400000 62000 1; then mw.b 3400020 0 1; if itest.s *3400000 == boot-recovery; then echo Jeff-BCB-Recovery; setenv bootcmd run recovery_from_flash; else bcb uboot-command;run switch_bootmode; fi; fi; fi",
+    "recovery_from_flash": "echo Jeff-Recovery-DTB; if mmc dev 1 0; then if mmc read 0x1080000 52000 c000; then if mmc read 0x1000000 8d868 8a; then if mmc read 0x1040000 6a000 1; then if fdt addr 0x1000000; then if fdt resize 0x1000; then if fdt apply 0x1040040; then run jirkeys; run jstart; fi; fi; fi; fi; fi; fi; fi;",
+    "storeboot": "run jload",
+    "preboot": "run bcb_cmd; run factory_reset_poweroff_protect;run upgrade_check;run init_display;run storeargs;run upgrade_key;run jroute;",
+    "hdr_policy": "1",
+    "hdr_priority": "268435456",
+    "hdr_preferred_policy": "1",
+    "user_hdr_type": "3"
+  },
+  "required": {
+    "bootdelay": "1",
+    "storeboot": "boot_cooling;get_system_as_root_mode;echo system_mode: ${system_mode};if test ${system_mode} = 1; then setenv fs_type ro rootwait skip_initramfs;run storeargs;fi;get_valid_slot;get_avb_mode;echo active_slot: ${active_slot};if test ${active_slot} != normal; then setenv bootargs ${bootargs} androidboot.slot_suffix=${active_slot};fi;if test ${avb2} = 0; then if test ${active_slot} = _a; then setenv bootargs ${bootargs} root=/dev/mmcblk0p23;else if test ${active_slot} = _b; then setenv bootargs ${bootargs} root=/dev/mmcblk0p24;fi;fi;fi;if imgread kernel ${boot_part} ${loadaddr}; then bootm ${loadaddr}; fi;run update;",
+    "preboot": "run bcb_cmd; run factory_reset_poweroff_protect;run upgrade_check;run init_display;run storeargs;run upgrade_key;bcb uboot-command;run switch_bootmode;",
+    "recovery_from_flash": "get_valid_slot;echo active_slot: ${active_slot};if test ${active_slot} = normal; then setenv bootargs ${bootargs} aml_dt=${aml_dt} recovery_part={recovery_part} recovery_offset={recovery_offset};if imgread kernel ${recovery_part} ${loadaddr} ${recovery_offset}; then wipeisb; bootm ${loadaddr}; fi;else setenv bootargs ${bootargs} aml_dt=${aml_dt} recovery_part=${boot_part} recovery_offset=${recovery_offset};if imgread kernel ${boot_part} ${loadaddr}; then bootm ${loadaddr}; fi;fi;",
+    "switch_bootmode": "get_rebootmode;if test ${reboot_mode} = factory_reset; then setenv reboot_mode_android normal;run storeargs;run recovery_from_flash;else if test ${reboot_mode} = update; then setenv reboot_mode_android normal;run storeargs;run update;else if test ${reboot_mode} = quiescent; then setenv reboot_mode_android quiescent;run storeargs;setenv bootargs ${bootargs} androidboot.quiescent=1;else if test ${reboot_mode} = recovery_quiescent; then setenv reboot_mode_android quiescent;run storeargs;setenv bootargs ${bootargs} androidboot.quiescent=1;run recovery_from_flash;else if test ${reboot_mode} = cold_boot; then setenv reboot_mode_android normal;run storeargs;else if test ${reboot_mode} = fastboot; then setenv reboot_mode_android normal;run storeargs;fastboot;fi;fi;fi;fi;fi;fi;",
+    "storeargs": "setenv bootargs ${initargs} ${fs_type} reboot_mode_android=${reboot_mode_android} logo=${display_layer},loaded,${fb_addr} vout=${outputmode},enable panel_type=${panel_type} hdmitx=${cecconfig},${colorattribute} hdmimode=${hdmimode} frac_rate_policy=${frac_rate_policy} cvbsmode=${cvbsmode} osd_reverse=${osd_reverse} video_reverse=${video_reverse} androidboot.selinux=${EnableSelinux} otg_device=${usb_is_slave} androidboot.firstboot=${firstboot} jtag=${jtag}; setenv bootargs ${bootargs} androidboot.hardware=amlogic;run cmdline_keys;"
+  }
+}
